@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --maroon: #711d24;
+  --dark: #421016;
+  --gold: #bd8842;
+  --gold-light: #e5b964;
+  --cream: #f8eedc;
+  --paper: #fff9ec;
+  --ink: #4c241f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+}
+
+.font-cinzel {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-arabic {
+  font-family: "Amiri", "Cormorant Garamond", serif;
+}
+
+/* Dotted Paper Texture from reference */
+.paper-texture {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(182, 134, 70, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Floating Maroon Petals */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.floating-petal {
+  position: fixed;
+  top: -6vh;
+  z-index: 30;
+  pointer-events: none;
+  border-radius: 75% 0 75% 0;
+  animation: petalDrift 13s linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Confetti Burst */
+@keyframes confettiPop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--cx, 0px), var(--cy, 120px), 0) rotate(var(--cr, 360deg)) scale(0.75);
+    opacity: 0;
+  }
+}
+
+.confetti-bit {
+  position: fixed;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 90;
+  animation: confettiPop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-petal,
+  .confetti-bit {
+    display: none;
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
